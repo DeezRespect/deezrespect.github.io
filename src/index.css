@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — forced dark theme (no light mode)                 */
+/*  HSL channels only; Tailwind wraps them in hsl().                  */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent: 0 0% 96%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text-primary font-body antialiased;
+  }
+}
+
+@layer utilities {
+  /* Shared accent gradient — logo ring, hover borders, progress bars. */
+  .accent-gradient {
+    background-image: linear-gradient(90deg, #89aacc 0%, #4e85bf 100%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom keyframes                                                  */
+/*  (also registered in tailwind.config.js so the animate-* utility   */
+/*   classes resolve: animate-scroll-down / animate-role-fade-in)     */
+/* ------------------------------------------------------------------ */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes role-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GSAP entrance targets start hidden to avoid a flash before JS runs. */
+.name-reveal,
+.blur-in {
+  opacity: 0;
+}
