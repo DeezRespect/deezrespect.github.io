@@ -1,56 +1,41 @@
-# Michael Smith — Portfolio Landing
+# Joaquín Hernández — Portfolio
 
-A single-page dark portfolio landing built with **React + Vite + TypeScript + Tailwind CSS + GSAP + Framer Motion + hls.js**.
+Personal portfolio. Single-page site with a scroll-driven **green → violet** background crossfade and a soft **cursor-spotlight reveal**.
+
+🔗 **Live:** https://deezrespect.github.io
 
 ## Stack
 
-| Concern        | Tool                          |
-| -------------- | ----------------------------- |
-| Build / dev    | Vite 5                        |
-| UI             | React 18 + TypeScript         |
-| Styling        | Tailwind CSS 3 (+ animate)    |
-| Entrance anim  | GSAP timeline                 |
-| Micro-interact | Framer Motion                 |
-| Bg video       | hls.js (Mux HLS stream)       |
-| Routing        | react-router-dom              |
+- **Vite 5** + **React 18** + **TypeScript**
+- **Tailwind CSS 3**
+- Deployed to **GitHub Pages** via GitHub Actions
 
-## Getting started
+## Develop
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
+npm run build    # production build → /dist
 ```
 
-Other scripts:
+## How it works
 
-```bash
-npm run build    # type-check + production build to /dist
-npm run preview  # preview the production build
-npm run typecheck
-```
-
-## Design system
-
-Forced dark theme. Tokens live as HSL channels in `src/index.css` (`:root`) and
-are exposed to Tailwind in `tailwind.config.js`:
-
-- `bg`, `surface`, `text-primary`, `muted`, `stroke`, `accent`
-- Fonts: `font-body` (Inter), `font-display` (Instrument Serif, italic)
-- Accent gradient: `linear-gradient(90deg, #89AACC 0%, #4E85BF 100%)` via the
-  `.accent-gradient` utility / `bg-accent-gradient`
-- Custom animations: `animate-scroll-down`, `animate-role-fade-in`
+- **Scroll crossfade** — a fixed violet layer with a green layer on top whose opacity is tied to scroll progress (0 at the top → 1 at the bottom).
+- **Cursor spotlight** — a hidden canvas draws a soft radial gradient that follows the eased cursor; it's piped through `toDataURL()` and used as a CSS mask on a second green layer, so green is revealed locally where you point.
+- **Section reveals** — each section animates in on scroll via `IntersectionObserver`.
 
 ## Structure
 
 ```
 src/
-├─ main.tsx              # entry + BrowserRouter
-├─ index.css            # tokens, keyframes, base styles
-├─ pages/Index.tsx      # composes sections
+├─ main.tsx               # entry + router
+├─ index.css              # tokens, base styles
+├─ pages/Index.tsx        # the page: nav, hero, about, work, contact
 └─ components/
-   ├─ Navbar.tsx        # floating pill, scroll shadow, active link
-   └─ Hero.tsx          # HLS video, GSAP entrance, role cycle, CTAs
+   ├─ SpotlightGreen.tsx  # cursor spotlight reveal (canvas mask)
+   └─ Reveal.tsx          # scroll-reveal wrapper (IntersectionObserver)
 ```
 
-Hero, Navbar and the section scaffold are ready; add `Work`, `Resume` and
-`contact` sections under `pages/Index.tsx` to extend the page.
+## Assets
+
+Background images live in `src/assets/` (`violeta.jpg`, `verde.jpg`). Each layer also has a CSS gradient fallback, so the violet→green effect still reads if an image fails to load.
