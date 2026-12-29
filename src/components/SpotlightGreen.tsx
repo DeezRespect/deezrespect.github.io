@@ -5,6 +5,7 @@ const SPOTLIGHT_R = 260;
 type Props = {
   image: string;
   fallback: string;
+  shade?: string;
 };
 
 /**
@@ -13,7 +14,7 @@ type Props = {
  * sin canvas ni toDataURL por frame. Se apaga en pantallas táctiles
  * y con "reducir movimiento", y solo anima mientras el cursor se mueve.
  */
-export default function SpotlightGreen({ image, fallback }: Props) {
+export default function SpotlightGreen({ image, fallback, shade }: Props) {
   const revealRef = useRef<HTMLDivElement>(null);
   const enabled =
     typeof window !== "undefined" &&
@@ -65,7 +66,7 @@ export default function SpotlightGreen({ image, fallback }: Props) {
       aria-hidden="true"
       className="fixed inset-0 z-0 bg-center bg-cover bg-no-repeat pointer-events-none"
       style={{
-        backgroundImage: `url("${image}"), ${fallback}`,
+        backgroundImage: [shade, `url("${image}")`, fallback].filter(Boolean).join(", "),
         opacity: 0.9,
         maskImage: mask,
         WebkitMaskImage: mask,

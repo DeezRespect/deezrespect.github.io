@@ -12,6 +12,13 @@ const VIOLET_FALLBACK =
 const GREEN_FALLBACK =
   "linear-gradient(160deg, #052e1b 0%, #15803d 50%, #166534 100%)";
 
+/* El verde es mucho más claro que el violeta. Esta sombra lo lleva al mismo
+   brillo sin cambiarle el tono, para que el texto blanco se lea igual en los dos. */
+const GREEN_SHADE = "linear-gradient(rgba(6, 14, 4, 0.2), rgba(6, 14, 4, 0.2))";
+
+/* Fondo de las tarjetas: oscuro para leer, translúcido para ver el fondo moverse. */
+const CARD = "border border-white/15 bg-[rgba(9,11,10,0.44)] backdrop-blur-xl";
+
 /* Captura opcional de Worldle26: guardala como src/assets/worldle26.png (o .jpg/.webp)
    y aparece sola en la tarjeta. Si no existe, la tarjeta se muestra sin imagen. */
 const WORLDLE_IMG = Object.values(
@@ -102,18 +109,37 @@ function BgLayer({
   image,
   fallback,
   opacity,
+  shade,
 }: {
   image: string;
   fallback: string;
   opacity: number;
+  shade?: string;
 }) {
   return (
     <div
       className="fixed inset-0 z-0 bg-center bg-cover bg-no-repeat pointer-events-none"
-      style={{ backgroundImage: `url("${image}"), ${fallback}`, opacity }}
+      style={{
+        backgroundImage: [shade, `url("${image}")`, fallback].filter(Boolean).join(", "),
+        opacity,
+      }}
     />
   );
 }
+
+/* Sombra difusa detrás del texto que va directo sobre el fondo, sin tarjeta.
+   Permite dejar el resto de la imagen más clara. */
+function TextShade({ className }: { className: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute -z-10 rounded-[6rem] bg-[rgba(8,8,12,0.46)] blur-3xl ${className}`}
+    />
+  );
+}
+
+/* Los títulos van sobre la imagen: un halo oscuro los separa del fondo. */
+const HEADING = "[text-shadow:0_0_28px_rgba(0,0,0,0.75),0_0_10px_rgba(0,0,0,0.55)]";
 
 export default function Index() {
   const [progress, setProgress] = useState(0);
@@ -163,14 +189,14 @@ export default function Index() {
 
       {/* Fondos: violeta fijo + verde global (scroll) + verde spotlight (cursor) */}
       <BgLayer image={VIOLET_IMG} fallback={VIOLET_FALLBACK} opacity={1} />
-      <BgLayer image={GREEN_IMG} fallback={GREEN_FALLBACK} opacity={progress} />
-      <SpotlightGreen image={GREEN_IMG} fallback={GREEN_FALLBACK} />
+      <BgLayer image={GREEN_IMG} fallback={GREEN_FALLBACK} opacity={progress} shade={GREEN_SHADE} />
+      <SpotlightGreen image={GREEN_IMG} fallback={GREEN_FALLBACK} shade={GREEN_SHADE} />
       {/* Oscurecido suave para legibilidad */}
-      <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-b from-black/45 via-black/15 to-black/55" />
+      <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-b from-black/40 via-black/15 to-black/45" />
 
       {/* Nav */}
       <header className="fixed left-0 right-0 top-0 z-50 flex justify-center px-4 pt-4 md:pt-6">
-        <nav className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/30 px-2 py-2 backdrop-blur-md">
+        <nav className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2 py-2 backdrop-blur-md">
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 font-display text-[13px] italic">
             JH
           </span>
@@ -179,7 +205,7 @@ export default function Index() {
             <a
               key={l}
               href={`#${l.toLowerCase()}`}
-              className="rounded-full px-3 py-1.5 text-xs text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:px-4 sm:text-sm"
+              className="rounded-full px-3 py-1.5 text-xs text-white/85 transition-colors hover:bg-white/10 hover:text-white sm:px-4 sm:text-sm"
             >
               {l}
             </a>
@@ -191,10 +217,11 @@ export default function Index() {
         {/* HERO */}
         <section
           id="home"
-          className="flex min-h-screen flex-col items-center justify-center px-6 text-center"
+          className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center"
         >
+          <TextShade className="left-1/2 top-1/2 h-[26rem] w-[min(100%,44rem)] -translate-x-1/2 -translate-y-1/2" />
           <Reveal delay={0}>
-            <p className="mb-6 text-xs uppercase tracking-[0.35em] text-white/60">
+            <p className={`mb-6 text-xs uppercase tracking-[0.35em] text-white ${HEADING}`}>
               Portfolio '26
             </p>
           </Reveal>
@@ -204,7 +231,7 @@ export default function Index() {
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mb-6 text-lg text-white/75 md:text-xl">
+            <p className="mb-6 text-lg text-white/90 md:text-xl">
               A{" "}
               <span
                 key={roleIndex}
@@ -216,7 +243,7 @@ export default function Index() {
             </p>
           </Reveal>
           <Reveal delay={360}>
-            <p className="mb-10 max-w-md text-sm text-white/60 md:text-base">
+            <p className="mb-10 max-w-md text-sm text-white/90 md:text-base">
               I build mobile apps, Python tools and web products — and ship
               them: from a controller app for TFT to a World&nbsp;Cup game.
             </p>
@@ -231,7 +258,7 @@ export default function Index() {
               </a>
               <a
                 href="#contact"
-                className="rounded-full border-2 border-white/30 px-7 py-3.5 text-sm text-white transition-colors hover:border-white/70"
+                className="rounded-full border-2 border-white/40 bg-black/40 px-7 py-3.5 text-sm text-white backdrop-blur-md transition-colors hover:border-white/80"
               >
                 Get in touch
               </a>
@@ -239,7 +266,7 @@ export default function Index() {
           </Reveal>
 
           <div className="mt-16 flex flex-col items-center gap-3">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-white/50">
+            <span className={`text-[10px] uppercase tracking-[0.25em] text-white ${HEADING}`}>
               Scroll
             </span>
             <span className="relative block h-10 w-px overflow-hidden bg-white/20">
@@ -249,15 +276,16 @@ export default function Index() {
         </section>
 
         {/* ABOUT */}
-        <section id="about" className="mx-auto max-w-3xl px-6 py-28 md:py-36">
+        <section id="about" className="relative mx-auto max-w-3xl px-6 py-28 md:py-36">
+          <TextShade className="inset-x-0 bottom-20 top-20 md:bottom-28 md:top-28" />
           <Reveal variant="left">
-            <h2 className="mb-4 font-display text-3xl italic md:text-4xl">About</h2>
+            <h2 className={`mb-4 font-display text-3xl italic md:text-4xl ${HEADING}`}>About</h2>
           </Reveal>
           <Reveal variant="line" delay={150} className="origin-left">
             <div className="mb-8 h-px w-24 bg-white/40" />
           </Reveal>
           <Reveal variant="up" delay={250}>
-            <p className="text-base leading-relaxed text-white/80 md:text-lg">
+            <p className="text-base leading-relaxed text-white/90 md:text-lg">
               I'm a software developer from Patagonia. I work mostly with
               Flutter, Firebase, Python and JavaScript/TypeScript. I've built
               freelance mobile apps for clients and my own products end to end:
@@ -268,12 +296,12 @@ export default function Index() {
           </Reveal>
 
           <Reveal variant="up" delay={150}>
-            <h3 className="mb-4 mt-16 font-display text-2xl italic md:text-3xl">
+            <h3 className={`mb-4 mt-16 font-display text-2xl italic md:text-3xl ${HEADING}`}>
               Teaching
             </h3>
           </Reveal>
           <Reveal variant="up" delay={250}>
-            <p className="mb-6 text-base leading-relaxed text-white/80 md:text-lg">
+            <p className="mb-6 text-base leading-relaxed text-white/90 md:text-lg">
               Since 2025 I teach web development, server infrastructure and IoT
               at a technical high school in Comodoro Rivadavia. Teaching made me
               a better engineer: if I can explain it to a teenager, I
@@ -296,9 +324,9 @@ export default function Index() {
               },
             ].map((x, i) => (
               <Reveal key={x.t} variant="up" delay={300 + i * 90}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
+                <div className={`h-full rounded-2xl p-5 ${CARD}`}>
                   <p className="mb-2 font-display text-lg italic">{x.t}</p>
-                  <p className="text-sm text-white/65">{x.d}</p>
+                  <p className="text-sm text-white/80">{x.d}</p>
                 </div>
               </Reveal>
             ))}
@@ -306,16 +334,17 @@ export default function Index() {
         </section>
 
         {/* WORK */}
-        <section id="work" className="mx-auto max-w-5xl px-6 py-28 md:py-36">
+        <section id="work" className="relative mx-auto max-w-5xl px-6 py-28 md:py-36">
+          <TextShade className="left-0 top-20 h-28 w-80 md:top-28" />
           <Reveal variant="left">
-            <h2 className="mb-10 font-display text-3xl italic md:text-4xl">
+            <h2 className={`mb-10 font-display text-3xl italic md:text-4xl ${HEADING}`}>
               Selected work
             </h2>
           </Reveal>
           <div className="grid gap-5 sm:grid-cols-2">
             {PROJECTS.map((p, i) => (
               <Reveal key={p.name} variant="up" delay={i * 90} className={i === 0 ? "sm:col-span-2" : ""}>
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <article className={`flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/35 ${CARD}`}>
                   {p.image && (
                     <img
                       src={p.image}
@@ -327,20 +356,20 @@ export default function Index() {
                   <div className="flex flex-1 flex-col p-6">
                     <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-display text-2xl italic">{p.name}</h3>
-                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/70">
+                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/90">
                         {p.status}
                       </span>
                     </div>
-                    <p className="mb-3 text-sm text-white/75">{p.blurb}</p>
-                    <p className="mb-4 text-xs leading-relaxed text-white/55">
-                      <span className="text-white/75">What I built: </span>
+                    <p className="mb-3 text-sm text-white/90">{p.blurb}</p>
+                    <p className="mb-4 text-xs leading-relaxed text-white/85">
+                      <span className="text-white">What I built: </span>
                       {p.built}
                     </p>
                     <div className="mb-5 flex flex-wrap gap-2">
                       {p.tags.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-white/60"
+                          className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] text-white/90"
                         >
                           {t}
                         </span>
@@ -360,7 +389,7 @@ export default function Index() {
                           </a>
                         ))
                       ) : (
-                        <span className="text-xs text-white/45">Private repo · demo on request</span>
+                        <span className="text-xs text-white/85">Private repo · demo on request</span>
                       )}
                     </div>
                   </div>
@@ -373,15 +402,16 @@ export default function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-6 py-28 text-center"
+          className="relative mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-6 py-28 text-center"
         >
+          <TextShade className="left-1/2 top-1/2 h-[24rem] w-[min(100%,36rem)] -translate-x-1/2 -translate-y-1/2" />
           <Reveal variant="scale">
             <h2 className="mb-6 font-display text-4xl italic md:text-6xl">
               Let's build something.
             </h2>
           </Reveal>
           <Reveal variant="up" delay={150}>
-            <p className="mb-10 max-w-md text-white/65">
+            <p className="mb-10 max-w-md text-white/90">
               Based in Comodoro Rivadavia, Argentina — open to remote work and
               collaborations.
             </p>
@@ -398,7 +428,7 @@ export default function Index() {
                 href="https://www.linkedin.com/in/joaquin-hernandeez/"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border-2 border-white/30 px-7 py-3.5 text-sm text-white transition-colors hover:border-white/70"
+                className="rounded-full border-2 border-white/40 bg-black/40 px-7 py-3.5 text-sm text-white backdrop-blur-md transition-colors hover:border-white/80"
               >
                 LinkedIn
               </a>
@@ -406,13 +436,13 @@ export default function Index() {
                 href="https://github.com/DeezRespect"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border-2 border-white/30 px-7 py-3.5 text-sm text-white transition-colors hover:border-white/70"
+                className="rounded-full border-2 border-white/40 bg-black/40 px-7 py-3.5 text-sm text-white backdrop-blur-md transition-colors hover:border-white/80"
               >
                 GitHub
               </a>
             </div>
           </Reveal>
-          <p className="mt-16 text-xs uppercase tracking-[0.25em] text-white/40">
+          <p className="mt-16 text-xs uppercase tracking-[0.25em] text-white/85">
             @DeezRespect · {new Date().getFullYear()}
           </p>
         </section>
