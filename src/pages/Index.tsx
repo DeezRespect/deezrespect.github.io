@@ -6,55 +6,95 @@ import Reveal from "../components/Reveal";
         manteniendo los nombres, en src/assets/) ---- */
 import VIOLET_IMG from "../assets/violeta.jpg";
 import GREEN_IMG from "../assets/verde.jpg";
+import TORREON_IMG from "../assets/torreon.webp";
 const VIOLET_FALLBACK =
   "linear-gradient(160deg, #2a0a4a 0%, #6d28d9 50%, #4c1d95 100%)";
 const GREEN_FALLBACK =
   "linear-gradient(160deg, #052e1b 0%, #15803d 50%, #166534 100%)";
 
-const ROLES = ["Mobile Developer", "Fullstack", "Builder", "Teacher"];
+/* Captura opcional de Worldle26: guardala como src/assets/worldle26.png (o .jpg/.webp)
+   y aparece sola en la tarjeta. Si no existe, la tarjeta se muestra sin imagen. */
+const WORLDLE_IMG = Object.values(
+  import.meta.glob("../assets/worldle26.{png,jpg,jpeg,webp}", {
+    eager: true,
+    import: "default",
+  })
+)[0] as string | undefined;
 
+const ROLES = ["Software Developer", "Flutter & Python", "Builder", "Teacher"];
+
+type Link = { label: string; href: string };
 type Project = {
   name: string;
+  status: string;
   blurb: string;
+  built: string;
   tags: string[];
-  href: string | null;
+  links: Link[];
+  image?: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    name: "Rastro",
+    name: "Torreón",
+    status: "Open source · v1.0",
     blurb:
-      "Pet-rescue app for Argentina. AI image recognition, content moderation, closed beta on Google Play.",
-    tags: ["Flutter", "Firebase", "Roboflow"],
-    href: null,
+      "Security posture tool that shows what a website exposes to anyone (certificates, headers, cookies, email records) and what to fix first.",
+    built:
+      "Python scanner with 16 passive checks mapped to ISO 27001, NIST CSF and CIS Controls, a local web app, a command line for CI, HTML reports that print to PDF, protection against internal-network requests, and an offline test suite.",
+    tags: ["Python", "Cybersecurity", "TLS & DNS", "Jinja2", "pytest", "GitHub Actions"],
+    links: [
+      { label: "Website", href: "https://deezrespect.github.io/torreon/" },
+      { label: "Sample report", href: "https://deezrespect.github.io/torreon/sample/report.html" },
+      { label: "Code", href: "https://github.com/DeezRespect/torreon" },
+    ],
+    image: TORREON_IMG,
   },
   {
-    name: "ScentAR",
+    name: "HexPad",
+    status: "Released · v1.2",
     blurb:
-      "AR companion for perfume collectors — social feed, reviews and story sharing.",
-    tags: ["Flutter", "AR", "BLoC"],
-    href: null,
+      "Desktop app to play Teamfight Tactics on PC with any controller (Xbox, PlayStation, Switch Pro). No drivers or scripts.",
+    built:
+      "Input mapping engine, web-based settings UI, Windows installer and portable build, CI with tests, EN/ES docs.",
+    tags: ["Python", "pygame-ce", "pywebview", "PyInstaller", "GitHub Actions"],
+    links: [
+      { label: "Code", href: "https://github.com/DeezRespect/HexPad" },
+      { label: "Download", href: "https://github.com/DeezRespect/HexPad/releases/latest" },
+    ],
+    image:
+      "https://raw.githubusercontent.com/DeezRespect/HexPad/main/docs/hexpad-demo.gif",
   },
   {
     name: "Worldle26",
+    status: "Live",
     blurb:
-      "Daily World Cup player-guessing game with live traffic. Built around the 2026 cup.",
-    tags: ["JavaScript", "Web", "AdSense"],
-    href: "https://worldle26.com",
+      "Daily World Cup 2026 player-guessing game with a 1,248-player database and real daily traffic.",
+    built:
+      "Game logic and daily puzzle rotation in vanilla JS, player database, launch and bug fixing under live traffic.",
+    tags: ["JavaScript", "HTML/CSS", "AdSense"],
+    links: [{ label: "Play", href: "https://worldle26.com" }],
+    image: WORLDLE_IMG,
+  },
+  {
+    name: "Rastro",
+    status: "Open beta soon · Google Play",
+    blurb:
+      "Pet-rescue app for Argentina: report lost, found or adoptable pets on a live map.",
+    built:
+      "Full Flutter app, Firebase auth/Firestore/Storage, map with geolocated reports, AI image recognition and content moderation. Completed Google Play closed testing with real testers.",
+    tags: ["Flutter", "Firebase", "Google Maps", "Roboflow"],
+    links: [],
   },
   {
     name: "BudgetPulse",
+    status: "Open source",
     blurb:
-      "Personal-finance dashboard with anomaly detection over your spending.",
+      "Personal-finance analyzer: monthly summary, category breakdown, anomaly detection and savings-goal ETA.",
+    built:
+      "Python CLI that ingests any CSV export and outputs a JSON report, plus a dependency-free dashboard.",
     tags: ["Python", "pandas", "Chart.js"],
-    href: null,
-  },
-  {
-    name: "ReviewShield",
-    blurb:
-      "AI reputation manager that helps local businesses handle their Google reviews. In progress.",
-    tags: ["SaaS", "AI", "Flutter"],
-    href: null,
+    links: [{ label: "Code", href: "https://github.com/DeezRespect/BudgetPulse" }],
   },
 ];
 
@@ -103,8 +143,9 @@ export default function Index() {
     };
   }, []);
 
-  // Rol que cicla
+  // Rol que cicla (se desactiva con "reducir movimiento")
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(
       () => setRoleIndex((i) => (i + 1) % ROLES.length),
       2000
@@ -176,8 +217,8 @@ export default function Index() {
           </Reveal>
           <Reveal delay={360}>
             <p className="mb-10 max-w-md text-sm text-white/60 md:text-base">
-              I build Flutter &amp; Firebase apps and ship small products — from
-              pet-rescue tools to World&nbsp;Cup games.
+              I build mobile apps, Python tools and web products — and ship
+              them: from a controller app for TFT to a World&nbsp;Cup game.
             </p>
           </Reveal>
           <Reveal delay={480}>
@@ -217,15 +258,51 @@ export default function Index() {
           </Reveal>
           <Reveal variant="up" delay={250}>
             <p className="text-base leading-relaxed text-white/80 md:text-lg">
-              I'm a computer science student and freelance mobile developer, and
-              I teach web development and server infrastructure at a technical
-              high school in Comodoro Rivadavia. I work mostly in Flutter,
-              Firebase, Dart and Python, with a product-company mindset: I'd
-              rather ship and iterate small apps than wait for permission.
-              Lately I've been building daily-traffic games, finance tooling and
-              an AI SaaS for local businesses.
+              I'm a software developer from Patagonia. I work mostly with
+              Flutter, Firebase, Python and JavaScript/TypeScript. I've built
+              freelance mobile apps for clients and my own products end to end:
+              design, code, testing, release and support. I like shipping
+              small, useful tools and iterating with real users. Fluent in
+              English (B2) and Spanish.
             </p>
           </Reveal>
+
+          <Reveal variant="up" delay={150}>
+            <h3 className="mb-4 mt-16 font-display text-2xl italic md:text-3xl">
+              Teaching
+            </h3>
+          </Reveal>
+          <Reveal variant="up" delay={250}>
+            <p className="mb-6 text-base leading-relaxed text-white/80 md:text-lg">
+              Since 2025 I teach web development, server infrastructure and IoT
+              at a technical high school in Comodoro Rivadavia. Teaching made me
+              a better engineer: if I can explain it to a teenager, I
+              understand it.
+            </p>
+          </Reveal>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                t: "Explaining clearly",
+                d: "I turn technical topics into simple steps, docs and examples for people with no background.",
+              },
+              {
+                t: "Hands-on projects",
+                d: "My students build and publish real websites on GitHub Pages and wire up IoT systems.",
+              },
+              {
+                t: "People skills",
+                d: "Daily work with students, families and staff: patience, feedback and keeping everyone on track.",
+              },
+            ].map((x, i) => (
+              <Reveal key={x.t} variant="up" delay={300 + i * 90}>
+                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
+                  <p className="mb-2 font-display text-lg italic">{x.t}</p>
+                  <p className="text-sm text-white/65">{x.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         {/* WORK */}
@@ -236,26 +313,30 @@ export default function Index() {
             </h2>
           </Reveal>
           <div className="grid gap-5 sm:grid-cols-2">
-            {PROJECTS.map((p, i) => {
-              const Wrapper = p.href ? "a" : "div";
-              return (
-                <Reveal key={p.name} variant="up" delay={i * 90}>
-                  <Wrapper
-                    {...(p.href
-                      ? { href: p.href, target: "_blank", rel: "noreferrer" }
-                      : {})}
-                    className="group block h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-                  >
-                    <div className="mb-2 flex items-baseline justify-between">
+            {PROJECTS.map((p, i) => (
+              <Reveal key={p.name} variant="up" delay={i * 90} className={i === 0 ? "sm:col-span-2" : ""}>
+                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                  {p.image && (
+                    <img
+                      src={p.image}
+                      alt={`${p.name} demo`}
+                      loading="lazy"
+                      className="max-h-72 w-full border-b border-white/10 bg-black/40 object-contain"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-display text-2xl italic">{p.name}</h3>
-                      {p.href && (
-                        <span className="text-white/50 transition-transform group-hover:translate-x-0.5">
-                          ↗
-                        </span>
-                      )}
+                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/70">
+                        {p.status}
+                      </span>
                     </div>
-                    <p className="mb-4 text-sm text-white/70">{p.blurb}</p>
-                    <div className="flex flex-wrap gap-2">
+                    <p className="mb-3 text-sm text-white/75">{p.blurb}</p>
+                    <p className="mb-4 text-xs leading-relaxed text-white/55">
+                      <span className="text-white/75">What I built: </span>
+                      {p.built}
+                    </p>
+                    <div className="mb-5 flex flex-wrap gap-2">
                       {p.tags.map((t) => (
                         <span
                           key={t}
@@ -265,10 +346,27 @@ export default function Index() {
                         </span>
                       ))}
                     </div>
-                  </Wrapper>
-                </Reveal>
-              );
-            })}
+                    <div className="mt-auto flex flex-wrap gap-2">
+                      {p.links.length ? (
+                        p.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-full border border-white/25 px-4 py-1.5 text-xs text-white transition-colors hover:border-white/70 hover:bg-white/10"
+                          >
+                            {l.label} ↗
+                          </a>
+                        ))
+                      ) : (
+                        <span className="text-xs text-white/45">Private repo · demo on request</span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </section>
 
