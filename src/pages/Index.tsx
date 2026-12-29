@@ -36,17 +36,17 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    name: "Torreón",
-    status: "Open source · v1.0",
+    name: "Torreon",
+    status: "Open source · v1.1",
     blurb:
-      "Security posture tool that shows what a website exposes to anyone (certificates, headers, cookies, email records) and what to fix first.",
+      "Security posture tool that shows what a website exposes to anyone, what someone could do with it, and which fixes stop it.",
     built:
-      "Python scanner with 16 passive checks mapped to ISO 27001, NIST CSF and CIS Controls, a local web app, a command line for CI, HTML reports that print to PDF, protection against internal-network requests, and an offline test suite.",
+      "Python scanner with 16 passive checks mapped to ISO 27001, NIST CSF, CIS Controls and Argentine regulations (BCRA, DA 641/2021), a local web app with a repair simulator, scan-to-scan comparison that verifies fixes with evidence, a command line for CI, reports in English and Spanish, and an offline test suite.",
     tags: ["Python", "Cybersecurity", "TLS & DNS", "Jinja2", "pytest", "GitHub Actions"],
     links: [
-      { label: "Website", href: "https://deezrespect.github.io/torreon/" },
-      { label: "Sample report", href: "https://deezrespect.github.io/torreon/sample/report.html" },
-      { label: "Code", href: "https://github.com/DeezRespect/torreon" },
+      { label: "Website", href: "https://deezrespect.github.io/Torreon/" },
+      { label: "Sample report", href: "https://deezrespect.github.io/Torreon/sample/report.html" },
+      { label: "Code", href: "https://github.com/DeezRespect/Torreon" },
     ],
     image: TORREON_IMG,
   },
