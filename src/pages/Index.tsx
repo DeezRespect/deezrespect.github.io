@@ -51,8 +51,8 @@ const PROJECTS: Project[] = [
       "Python scanner with 16 passive checks mapped to ISO 27001, NIST CSF, CIS Controls and Argentine regulations (BCRA, DA 641/2021), a local web app with a repair simulator, scan-to-scan comparison that verifies fixes with evidence, a command line for CI, reports in English and Spanish, and an offline test suite.",
     tags: ["Python", "Cybersecurity", "TLS & DNS", "Jinja2", "pytest", "GitHub Actions"],
     links: [
-      { label: "Website", href: "https://deezrespect.github.io/Torreon/" },
-      { label: "Sample report", href: "https://deezrespect.github.io/Torreon/sample/report.html" },
+      { label: "Website", href: "https://torreon.dev/" },
+      { label: "Sample report", href: "https://torreon.dev/sample/report.html" },
       { label: "Code", href: "https://github.com/DeezRespect/Torreon" },
     ],
     image: TORREON_IMG,
